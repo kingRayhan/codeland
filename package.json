@@ -1,0 +1,14 @@
+{
+  "name": "codeland",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev:cli": "bun run --watch packages/cli/src/index.tsx"
+  },
+  "author": "",
+  "license": "ISC",
+  "workspaces": [
+    "packages/*"
+  ]
+}
