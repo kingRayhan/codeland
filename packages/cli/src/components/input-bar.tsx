@@ -1,4 +1,12 @@
+import type { KeyBinding } from "@opentui/core";
 import StatusBar from "./status-bar";
+
+const INPUT_BAR_KEY_BINDINGS: KeyBinding[] = [
+  { name: "return", action: "submit" },
+  { name: "enter", action: "submit" },
+  { name: "return", shift: true, action: "newline" },
+  { name: "enter", shift: true, action: "newline" },
+];
 
 interface InputBarProps {
   onChange: (value: string) => void;
@@ -25,7 +33,11 @@ const InputBar = ({ onChange, isDisabled }: InputBarProps) => {
         height={"100%"}
         backgroundColor={"gray"}
       />
-      <textarea focused={!isDisabled} placeholder={`Ask me anything...`} />
+      <textarea
+        focused={!isDisabled}
+        placeholder={`Ask me anything...`}
+        keyBindings={INPUT_BAR_KEY_BINDINGS}
+      />
       <StatusBar />
     </box>
   );
