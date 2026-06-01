@@ -9,14 +9,23 @@ const InputBar = ({ onChange, isDisabled }: InputBarProps) => {
   return (
     <box
       width={"100%"}
-      padding={2}
+      paddingTop={1}
+      paddingBottom={1}
+      paddingLeft={2}
       flexDirection="column"
-      gap={2}
       backgroundColor={"#0E0E16"}
+      position="relative"
+      gap={1}
     >
-      <box flexDirection="row" height={"auto"} width={"auto"} gap={2}>
-        <textarea focused={!isDisabled} placeholder={`Ask me anything...`} />
-      </box>
+      <box
+        position="absolute"
+        top={0}
+        left={0}
+        width={"0.05%"}
+        height={"100%"}
+        backgroundColor={"gray"}
+      />
+      <textarea focused={!isDisabled} placeholder={`Ask me anything...`} />
       <StatusBar />
     </box>
   );
